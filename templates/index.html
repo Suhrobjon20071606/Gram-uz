@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+  {% if not me %}
+    <div class="p-4 rounded-2xl bg-white shadow mb-6">
+      <p class="text-sm">Xush kelibsiz! Postlarni ko'rish, yoqtirish va izoh qoldirish uchun ro'yxatdan o'ting.</p>
+    </div>
+  {% endif %}
+  <div class="space-y-6">
+    {% for p, likes, comments in feed %}
+    <div class="bg-white rounded-2xl shadow overflow-hidden">
+      <div class="px-4 py-3 flex items-center gap-2">
+        <a class="font-semibold" href="{{ url_for('profile', username=p['username']) }}">@{{ p['username'] }}</a>
+        <span class="text-xs text-gray-500">{{ p['created_at'] }}</span>
+      </div>
+      <img class="w-full" src="{{ url_for('static', filename='uploads/' + p['image']) }}" alt="post">
+      <div class="p-4 space-y-3">
+        <form method="post" action="{{ url_for('like', post_id=p['id']) }}">
+          <button class="px-3 py-1 rounded-xl border">❤ Like ({{ likes }})</button>
+        </form>
+        {% if p['caption'] %}<p>{{ p['caption'] }}</p>{% endif %}
+        <a class="text-sm text-gray-600 hover:underline" href="{{ url_for('view_post', post_id=p['id']) }}">Izohlar ({{ comments }})</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+{% endblock %}

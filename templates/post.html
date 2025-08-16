@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="bg-white rounded-2xl shadow overflow-hidden">
+    <div class="px-4 py-3 flex items-center gap-2">
+      <a class="font-semibold" href="{{ url_for('profile', username=post['username']) }}">@{{ post['username'] }}</a>
+      <span class="text-xs text-gray-500">{{ post['created_at'] }}</span>
+    </div>
+    <img class="w-full" src="{{ url_for('static', filename='uploads/' + post['image']) }}" alt="post">
+    <div class="p-4 space-y-4">
+      <div>❤ Likes: {{ likes }}</div>
+      {% if post['caption'] %}<p>{{ post['caption'] }}</p>{% endif %}
+      <form method="post" action="{{ url_for('like', post_id=post['id']) }}">
+        <button class="px-3 py-1 rounded-xl border">Like / Unlike</button>
+      </form>
+      <hr>
+      <h3 class="font-semibold">Izohlar</h3>
+      <div class="space-y-2">
+        {% for c in comments %}
+          <div class="text-sm"><b>@{{ c['username'] }}</b>: {{ c['body'] }}</div>
+        {% endfor %}
+      </div>
+      {% if me %}
+      <form method="post" action="{{ url_for('comment', post_id=post['id']) }}" class="flex gap-2">
+        <input name="body" class="flex-1 border rounded-xl p-2" placeholder="Izoh...">
+        <button class="px-3 py-1 rounded-xl bg-black text-white">Yuborish</button>
+      </form>
+      {% else %}
+      <p class="text-sm text-gray-500">Izoh qoldirish uchun kiring.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

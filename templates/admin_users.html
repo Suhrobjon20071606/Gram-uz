@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="bg-white rounded-2xl shadow p-6">
+    <h1 class="text-xl font-bold mb-4">Foydalanuvchilar</h1>
+    <table class="w-full text-sm">
+      <thead><tr class="text-left">
+        <th class="p-2">ID</th><th class="p-2">Email</th><th class="p-2">Username</th><th class="p-2">Created</th>
+      </tr></thead>
+      <tbody>
+      {% for u in users %}
+        <tr class="border-t">
+          <td class="p-2">{{ u['id'] }}</td>
+          <td class="p-2">{{ u['email'] }}</td>
+          <td class="p-2">{{ u['username'] }}</td>
+          <td class="p-2">{{ u['created_at'] }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
